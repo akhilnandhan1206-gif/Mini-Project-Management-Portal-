@@ -1,0 +1,200 @@
+/* Import Bootstrap & Icons */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Modern Design System */
+:root {
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(203, 213, 225, 0.8);
+  --text-primary: #0f172a;
+
+  --primary-color: #2563eb;
+  --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+
+  --accent-pending: #f59e0b;
+  --accent-inprogress: #3b82f6;
+  --accent-completed: #10b981;
+  --accent-danger: #ef4444;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+  --card-bg: rgba(30, 41, 59, 0.9);
+  --card-border: rgba(51, 65, 85, 0.8);
+  --text-primary: #f8fafc;
+}
+
+/* Body */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Navbar */
+.navbar {
+  backdrop-filter: blur(14px);
+  background: rgba(255,255,255,0.8) !important;
+  border-bottom: 1px solid rgba(226,232,240,0.8);
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(15,23,42,0.8) !important;
+  border-bottom: 1px solid rgba(51,65,85,0.8);
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+.btn-primary-custom {
+  background: var(--primary-gradient);
+  border: none;
+  color: white !important;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Dashboard Cards */
+.metric-card {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+}
+
+.metric-total {
+  border-left: 5px solid #2563eb;
+}
+
+.metric-pending {
+  border-left: 5px solid #f59e0b;
+}
+
+.metric-completed {
+  border-left: 5px solid #10b981;
+}
+
+/* Status Badges */
+.badge-pending,
+.badge-inprogress,
+.badge-completed {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.badge-pending {
+  background: rgba(245,158,11,0.15);
+  color: #f59e0b;
+}
+
+.badge-inprogress {
+  background: rgba(59,130,246,0.15);
+  color: #3b82f6;
+}
+
+.badge-completed {
+  background: rgba(16,185,129,0.15);
+  color: #10b981;
+}
+
+/* Table */
+.table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.table thead th {
+  font-weight: 700;
+  border-bottom: 2px solid rgba(226,232,240,0.8);
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(37,99,235,0.05);
+}
+
+/* Search Input */
+.form-control,
+.form-select {
+  border-radius: 12px;
+  padding: 0.8rem;
+  border: 1px solid #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.2rem rgba(37,99,235,0.15);
+}
+
+/* Footer */
+footer {
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(226,232,240,0.8);
+}
+
+/* Toasts */
+.toast-container-custom {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.toast-custom {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-left: 5px solid #10b981;
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 280px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.toast-custom.warning {
+  border-left-color: #f59e0b;
+}
+
+.toast-custom.danger {
+  border-left-color: #ef4444;
+}
